@@ -82,8 +82,8 @@ serve(async (req) => {
     const { prompt, type = 'default', history = [] } = await req.json()
     console.log(`Processing ${type} request with input:`, prompt)
 
-    const model = genAI.getGenerativeModel({ 
-      model: "gemini-2.0-flash",
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash",
     })
 
     const chat = model.startChat({

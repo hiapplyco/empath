@@ -94,7 +94,7 @@ serve(async (req) => {
     const dataToProcess = profileData.gemini_response || profileData
     
     const genAI = new GoogleGenerativeAI(Deno.env.get('GEMINI_API_KEY') || '')
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" })
 
     const result = await model.generateContent([
       { text: systemPrompt },

@@ -83,7 +83,7 @@ serve(async (req) => {
     console.log('Processing audio data...')
 
     const genAI = new GoogleGenerativeAI(Deno.env.get('GEMINI_API_KEY') || '')
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" })
 
     console.log('Sending audio to Gemini for transcription...')
     const result = await model.generateContent([

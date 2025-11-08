@@ -25,7 +25,7 @@ serve(async (req) => {
   try {
     const { mode, message } = await req.json()
     const genAI = initializeGemini()
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" })
     
     console.log(`Processing ${mode} request...`)
 

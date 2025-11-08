@@ -3,6 +3,23 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { GoogleGenerativeAI } from "npm:@google/generative-ai";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
 
+// ================= Helper Functions =================
+
+const processResponse = (response: string) => {
+  try {
+    const cleanJson = response
+      .replace(/```json\n?/, '')
+      .replace(/```/, '')
+      .replace(/^[\s\S]*?({[\s\S]*})[\s\S]*$/, '$1')
+      .trim();
+
+    return JSON.parse(cleanJson);
+  } catch (error) {
+    console.error('Profile generation error:', error);
+    throw new Error('Failed to process AI response');
+  }
+};
+
 // ================= Types =================
 
 interface Message {
@@ -180,7 +197,7 @@ Your first message should always be:
 const createAIClient = () => {
   const genAI = new GoogleGenerativeAI(Deno.env.get('GEMINI_API_KEY') || '');
   return genAI.getGenerativeModel({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash",
     generationConfig: {
       temperature: 1,
       topP: 0.95,

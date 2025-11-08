@@ -209,7 +209,7 @@ serve(async (req) => {
     console.log('Processing resume text:', resumeText.substring(0, 100) + '...')
 
     const genAI = new GoogleGenerativeAI(Deno.env.get('GEMINI_API_KEY') || '')
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" })
 
     console.log('Sending resume to Gemini for analysis...')
     const result = await model.generateContent([
